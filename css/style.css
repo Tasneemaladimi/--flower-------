@@ -1,0 +1,451 @@
+/* التنسيقات العامة */
+:root {
+    --primary-color: #47036ce2; /* اللون  */
+    --secondary-color: #47036ce7; /* اللون  الداكن */
+    --text-color: #333;
+    --light-bg: #f8f8f8fb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+body {
+    background: var(--light-bg);
+    direction: rtl;
+}
+
+/* الهيدر */
+.header {
+    padding: 1.5rem 9%;
+    background: var(--light-bg);
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar {
+    display: flex; /* عرض قائمة التنقل */
+    gap: 2rem;
+    align-items: center;
+    position: relative; /* لجعل القائمة المنسدلة تعتمد على هذا العنصر */
+}
+
+.navbar a {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    position: relative;
+}
+
+/* قائمة منسدلة */
+.dropdown {
+    display: none; /* مخفية افتراضيًا */
+    position: absolute;
+    top: 100%; /* تحت الهيدر */
+    left: 0;
+    background: white;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
+    z-index: 100; /* فوق أي عناصر أخرى */
+}
+
+.navbar.active .dropdown {
+    display: block; /* تظهر عند تفعيلها */
+}
+
+.dropdown a {
+    display: block; /* جعل العناصر في عمود */
+    padding: 0.5rem 2rem; /* إضافة padding للعناصر */
+    color: var(--text-color);
+}
+
+.dropdown a:hover {
+    background: var(--primary-color); /* تغيير الخلفية عند التمرير */
+    color: white; /* تغيير لون النص */
+}
+
+.icons .fas {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-left: 1.5rem;
+    cursor: pointer;
+}
+
+.logo-img {
+    height: 4rem;
+}
+
+
+.cart-counter {
+    background: var(--primary-color);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    position: relative;
+    top: -10px;
+    right: -5px;
+}
+
+/* عربة التسوق */
+.cart-items-container {
+    position: fixed;
+    top: 8rem;
+    right: -100%;
+    width: 35rem;
+    background: var(--light-bg);
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+    padding: 2rem;
+    transition: right 0.3s;
+    border: 1px solid var(--primary-color);
+}
+
+.cart-items-container.active {
+    right: 2rem;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item img {
+    width: 7rem;
+    height: 7rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+.cart-item .fa-times {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.cart-item .fa-times:hover {
+    color: var(--secondary-color);
+}
+
+.total-price {
+    font-size: 1.1rem;
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+/* الأقسام الرئيسية */
+section {
+    padding: 8rem 9%;
+    min-height: 100vh;
+}
+
+.home {
+    background: url('../image/11.jpg') no-repeat center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding-top: 12rem;
+    min-height: 100vh;
+    position: relative;
+}
+
+.home::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.home .content {
+    position: relative;
+    z-index: 2;
+}
+
+.home h1 {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    font-family: 'Tajawal', sans-serif;
+    color: #fff;
+}
+
+.home p {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: #fff;
+}
+
+.home .btn {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.home .btn:hover {
+    background: var(--secondary-color);
+}
+
+/* المنتجات */
+.products .box-container {
+    display:flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 2rem;
+    justify-content: center;
+}
+
+.products .box {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #eee;
+    width: calc(25% - 2rem);
+    margin-bottom: 2rem;
+}
+
+.products .box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,0.15);
+}
+
+.products .box img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.products .box h3 {
+    font-size: 1rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.price {
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    margin: 1rem 0;
+}
+
+.price span {
+    font-size: 0.8rem;
+    color: #666;
+    text-emphasis: none;
+    text-decoration:line-through;
+
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary-color);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--secondary-color);
+    transform: translateY(-3px);
+}
+
+/* قسم عن المتجر */
+.about .image img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 4rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+
+}
+
+
+/* قسم التقييمات */
+.reviews .box {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-bottom: 2rem;
+}
+
+.reviews .box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+}
+
+.reviews .box img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+}
+
+.reviews .box .stars i {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+.contact {
+    padding: 8rem 9%;
+    background: var(--light-bg);
+}
+
+.contact h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form .inputBox {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-color);
+}
+
+.contact-form textarea {
+    height: 150px;
+    resize: none;
+}
+
+.contact-form .btn {
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1rem;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.contact-form .btn:hover {
+    background: var(--secondary-color);
+}
+
+/* الفوتر */
+.footer {
+    background: var(--primary-color);
+    color: #fff;
+    text-align: center;
+    padding: 2rem;
+}
+
+.footer .social {
+    margin-bottom: 1.5rem;
+}
+
+.footer .social a {
+    color: #fff;
+    font-size: 2rem;
+    margin: 0 1rem;
+    transition: color 0.3s ease;
+}
+
+.footer .social a:hover {
+    color: var(--secondary-color);
+}
+
+.footer .credit {
+    font-size: 1rem;
+    margin-top: 1rem;
+}
+
+/* التنسيقات على الجوال */
+@media (max-width: 1200px) {
+    .products .box {
+        width: calc(33.33% - 2rem);
+    }
+}
+
+@media (max-width: 768px) {
+    .products .box {
+        width: calc(50% - 2rem);
+    }
+
+    .navbar {
+        display: none;
+    }
+
+    .navbar.active {
+        display: flex;
+    }
+}
+
+@media (max-width: 480px) {
+    .products .box {
+        width: 100%;
+    }
+
+    .home h1 {
+        font-size: 2.5rem;
+    }
+
+    .home p {
+        font-size: 1.2rem;
+    }
+
+    .contact-form {
+        padding: 1rem;
+    }
+}
+

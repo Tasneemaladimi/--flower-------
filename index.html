@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ivan flower</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* تنسيقات النافذة المنبثقة لتسجيل الدخول */
+        .login-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-100%, -50%);
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 10000;
+            display: none;
+        }
+
+        .login-popup.active {
+            display: block;
+        }
+
+        .login-popup .close-btn {
+            position: center;
+            top: 20px;
+            left: 20%;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            width: 750%;
+            height: 75%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            display: none;
+        }
+
+        .overlay.active {
+            display: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- الهيدر -->
+<header class="header">
+    <a href="#" class="logo">
+        <img src="image/logo.jpg" alt="شعار المتجر" class="logo-img">
+        <p>Ivan flower</p>
+    </a>
+
+    <nav class="navbar">
+        <a href="#home">home</a>
+        <a href="#products">products</a>
+        <a href="#about">about us</a>
+        <a href="#reviews">Ratings</a>
+        <a href="#contact">contact us</a>
+    </nav>
+
+    <div class="icons">
+        <div class="fas fa-shopping-cart" id="cart-btn">
+            <span class="cart-counter">0</span>
+        </div>
+        <div class="fas fa-user" id="login-btn"></div>
+        <div class="fas fa-bars" id="menu-btn"></div>
+    </div>
+
+    <div class="cart-items-container">
+        <div class="cart-items-list">
+            <!-- العناصر تضاف هنا عن طريق الجافاسكريبت -->
+        </div>
+        <div class="total-price">total: <span>0</span> SR</div>
+        <a href="#" class="btn">Purchase</a>
+    </div>
+</header>
+
+<!-- نافذة تسجيل الدخول -->
+<div class="overlay"></div>
+<div class="login-popup">
+    <div class="close-btn">&times;</div>
+    <h2>login </h2>
+    <form id="login-form">
+        <div class="inputBox">
+            <input type="email" id="login-email" placeholder="email" required>
+        </div>
+        <div class="inputBox">
+            <input type="password" id="login-password" placeholder="password" required>
+        </div>
+        <button type="submit" class="btn">login </button>
+        <p>You donot have an account?<a href="#" class="register-link">Register here</a></p>
+    </form>
+</div>
+
+<!-- القسم الرئيسي -->
+<section class="home" id="home">
+    <div class="content">
+        <h1>High quality natural roses</h1>
+        <p>A distinctive assortment of the latest design of bouquets of roses</p>
+        <a href="#products" class="btn">Browse the lineup</a>
+    </div>
+</section>
+
+<!-- قسم المنتجات -->
+<section class="products" id="products">
+    <h2 class="heading">Our line up<span>featured</span></h2>
+
+    <div class="box-container">
+    <!--الاحمر الكلاسيكي  -->
+    <div class="box">
+        <img src="image/red_rose.jpg" alt="ورد احمر">
+        <h3>The joyful roses are yellow  </h3>
+        <div class="price"> 179.99 SR   <span> </span></div>
+        <button class="btn add-to-cart">Add to cart</button>
+    </div>
+
+        <!-- الورد الأبيض النقي -->
+        <div class="box">
+            <img src="image/white_rose.jpg" alt="ورد أبيض">
+            <h3>Pure white roses</h3>
+            <div class="price"> 89.99 SR  <span> </span></div>
+            <button class="btn add-to-cart">Add to cart</button>
+        </div>
+
+        <!-- ورد الياسمين العطري -->
+        <div class="box">
+            <img src="image/jasmine.jpg" alt="ورد الياسمين">
+            <h3>Aromatic jasmine roses </h3>
+            <div class="price"> 179.99 SR <span></span></div>
+            <button class="btn add-to-cart">Add to cart</button>
+        </div>
+
+        <!-- الورد الوردي الرومانسي -->
+        <div class="box">
+            <img src="image/pink_rose.jpg" alt="ورد وردي ">
+            <h3>Romantic  pink roses  </h3>
+            <div class="price"> 119.66 SR <span>  </span></div>
+            <button class="btn add-to-cart">Add to cart</button>
+        </div>
+        <!-- وردة عباد الشمس -->
+        <div class="box">
+            <img src="image/sunflower.jpg" alt="عباد الشمس">
+            <h3>Sun worship roses</h3>
+            <div class="price"> 169.99 SR<span></span></div>
+            <button class="btn add-to-cart">Add to cart</button>
+        </div>
+
+        <!-- الورد الأرجواني الملكي -->
+        <div class="box">
+            <img src="image/purple.jpg" alt="ورد أرجواني">
+            <h3>Royal purple roses </h3>
+            <div class="price"> 109.99 SR <span>  </span></div>
+            <button class="btn add-to-cart">Add to cart</button>
+        </div>
+
+        <!-- وردة الأوركيد النادرة -->
+        <div class="box">
+            <img src="image/orchid.jpg" alt="أوركيد">
+            <h3>Rare orchid roses</h3>
+            <div class="price"> 199.99 SR <span>  </span></div>
+            <button class="btn add-to-cart">Add to cart</button>
+        </div>
+
+        <!-- الورد البرتقالي المشرق -->
+        <div class="box">
+            <img src="image/orange_rose.jpg" alt="ورد برتقالي">
+            <h3>Bright orange roses</h3>
+            <div class="price"> 189.99 SR <span>  </span></div>
+            <button class="btn add-to-cart"> Add to cart</button>
+        </div>
+
+        <!-- وردة القرنفل الحمراء -->
+        <div class="box">
+            <img src="image/carnation.jpg" alt="قرنفل">
+            <h3>Red carnation roses</h3>
+            <div class="price"> 159.99 SR  <span> </span></div>
+            <button class="btn add-to-cart"> Add to cart</button>
+        </div>
+
+        <!-- الورد الأصفر المبهج -->
+        <div class="box">
+            <img src="image/yellow_rose.jpg" alt="ورد أصفر">
+            <h3>The joyful roses are yellow  </h3>
+            <div class="price"> 179.99 SR <span> </span></div>
+            <button class="btn add-to-cart">Add to cart</button>
+        </div>
+
+        <div class="box">
+            <img src="image/chamomile.jpg" alt=" الاقحوان ورد">
+            <h3>Beautiful daisy   </h3>
+            <div class="price"> 200.99 SR <span>  </span></div>
+            <button class="btn add-to-cart">Add to cart</button>
+        </div>
+
+        <div class="box">
+            <img src="image/lily.jpg" alt=" الزنبق ورد ">
+            <h3>lily roses</h3>
+            <div class="price"> 179.99 SR <span>  </span></div>
+            <button class="btn add-to-cart">Add to cart</button>
+        </div>
+    </div>
+</section>
+
+<!-- قسم عن المتجر -->
+<section class="about" id="about">
+    <h1 class="heading">About <span>our store </span></h1>
+    <div class="row">
+        <div class="image">
+            <img src="image/1.jpg" alt="عن المتجر">
+        </div>
+        <div class="content">
+            <h3>Our story with roses</h3>
+            <p>We offer the finest roses of all kind and distinctive package for all occasion one of the best farms in the world. with quality guarantee  and  fast delivery</p>
+        </div>
+    </div>
+    
+</section>
+
+<!-- قسم التقييمات -->
+<section class="reviews" id="reviews">
+    <h2 class="heading"> Ratings<span>Customer</span></h2>
+    <div class="box-container">
+        <div class="box">
+            <img src="image/customer 1.png" alt="عميل">
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+            <h4>Ahmed mohmed </h4>
+            <p>The best flower shop i bought from</p>
+        </div>
+        <div class="box">
+            <img src="image/customer2.png" alt="عميل">
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <h4>Reem Ahmed </h4>
+            <p> Great quality and fast delivery</p>
+        </div>
+    </div>
+</section>
+
+<!-- قسم الاتصال -->
+<section class="contact" id="contact">
+    <h2 class="heading">Contact<span>Us</span></h2>
+    <form class="contact-form">
+        <div class="inputBox">
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Email" required>
+        </div>
+        <textarea placeholder="your message" required></textarea>
+        <button type="submit" class="btn">send message</button>
+    </form>
+</section>
+
+<!-- الفوتر -->
+<footer class="footer">
+    <div class="social">
+        <a href="#" class="fab fa-facebook"></a>
+        <a href="#" class="fab fa-instagram"></a>
+        <a href="#" class="fab fa-whatsapp"></a>
+    </div>
+    <div class="credit">
+All rights reserved to girls of science &copy; 2025
+    </div>
+</footer>
+
+<script>
+    // إدارة القوائم
+    document.querySelector('#menu-btn').addEventListener('click', () => {
+        document.querySelector('.navbar').classList.toggle('active');
+        document.querySelector('.cart-items-container').classList.remove('active');
+    });
+
+    document.querySelector('#cart-btn').addEventListener('click', () => {
+        document.querySelector('.cart-items-container').classList.toggle('active');
+        document.querySelector('.navbar').classList.remove('active');
+    });
+
+    // إدارة نافذة تسجيل الدخول
+    const loginPopup = document.querySelector('.login-popup');
+    const overlay = document.querySelector('.overlay');
+    const loginBtn = document.querySelector('#login-btn');
+    const closeBtn = document.querySelector('.close-btn');
+
+    loginBtn.addEventListener('click', () => {
+        loginPopup.classList.add('active');
+        overlay.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+        loginPopup.classList.remove('active');
+        overlay.classList.remove('active');
+    });
+
+    overlay.addEventListener('click', () => {
+        loginPopup.classList.remove('active');
+        overlay.classList.remove('active');
+    });
+
+    // إدارة عربة التسوق
+    let isLoggedIn = false; // افترض أن المستخدم غير مسجل الدخول في البداية
+
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', () => {
+            if (!isLoggedIn) {
+                // إذا لم يكن المستخدم مسجل الدخول، اعرض نافذة تسجيل الدخول
+                loginPopup.classList.add('active');
+                overlay.classList.add('active');
+                alert('يرجى تسجيل الدخول أولاً لإضافة المنتج إلى السلة.');
+                return;
+            }
+
+            // إذا كان المستخدم مسجل الدخول، أضف المنتج إلى السلة
+            const product = button.closest('.box');
+            const productName = product.querySelector('h3').textContent;
+            const productPrice = parseFloat(product.querySelector('.price').textContent.match(/\d+\.\d+/)[0]);
+            const productImage = product.querySelector('img').src;
+
+            const cartItem = document.createElement('div');
+            cartItem.className = 'cart-item';
+            cartItem.innerHTML = `
+                <img src="${productImage}" alt="${productName}">
+                <div class="content">
+                    <h3>${productName}</h3>
+                    <div class="price">${productPrice.toFixed(2)} ريال</div>
+                </div>
+                <i class="fas fa-times"></i>
+            `;
+
+            document.querySelector('.cart-items-list').appendChild(cartItem);
+            updateCartCounter();
+            updateTotalPrice();
+        });
+    });
+
+    // تحديث عداد السلة
+    function updateCartCounter() {
+        const count = document.querySelectorAll('.cart-item').length;
+        document.querySelector('.cart-counter').textContent = count;
+    }
+
+    // تحديث السعر الإجمالي
+    function updateTotalPrice() {
+        let total = 0;
+        document.querySelectorAll('.cart-item .price').forEach(priceEl => {
+            total += parseFloat(priceEl.textContent);
+        });
+        document.querySelector('.total-price span').textContent = total.toFixed(2);
+    }
+
+    // إزالة العناصر من العربة
+    document.querySelector('.cart-items-list').addEventListener('click', (e) => {
+        if (e.target.classList.contains('fa-times')) {
+            e.target.closest('.cart-item').remove();
+            updateCartCounter();
+            updateTotalPrice();
+        }
+    });
+
+    // تسجيل الدخول (افتراضي)
+    document.querySelector('#login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.querySelector('#login-email').value;
+        const password = document.querySelector('#login-password').value;
+
+        // هنا يمكنك إضافة التحقق من صحة البيانات مع الخادم
+        if (email && password) {
+            isLoggedIn = true; // تم تسجيل الدخول بنجاح
+            loginPopup.classList.remove('active');
+            overlay.classList.remove('active');
+            alert('تم تسجيل الدخول بنجاح!');
+        } else {
+            alert('يرجى إدخال البريد الإلكتروني وكلمة المرور.');
+        }
+    });
+</script>
+</body>
+</html>
